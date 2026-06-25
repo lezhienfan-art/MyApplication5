@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    排序方式底部弹出面板 - 现代化设计
+    使用圆角顶部、拖拽指示器、图标选项
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/shape_bg_bottom_sheet"
+    android:paddingBottom="@dimen/spacing_3xl">
+
+    <!-- 拖拽指示器 -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:layout_marginBottom="@dimen/spacing_sm"
+        android:background="@drawable/shape_bg_drag_handle" />
+
+    <!-- 标题区域 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_2xl"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:layout_marginBottom="@dimen/spacing_lg"
+        android:text="@string/sort_dialog_title"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_size_h3"
+        android:textStyle="bold" />
+
+    <!-- 排序选项列表 -->
+    <!-- 默认排序 -->
+    <LinearLayout
+        android:id="@+id/option_default"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target_comfortable"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:background="@drawable/selector_bg_sort_option"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_lg">
+
+        <ImageView
+            android:id="@+id/icon_default"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="@string/sort_default"
+            android:src="@drawable/ic_sort_default"
+            app:tint="@color/icon_secondary" />
+
+        <TextView
+            android:id="@+id/text_default"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_weight="1"
+            android:text="@string/sort_default"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body_large" />
+
+        <ImageView
+            android:id="@+id/check_default"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="已选中"
+            android:src="@drawable/ic_check"
+            android:visibility="gone"
+            app:tint="@color/icon_accent" />
+    </LinearLayout>
+
+    <!-- 按难度排序 -->
+    <LinearLayout
+        android:id="@+id/option_level"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target_comfortable"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:background="@drawable/selector_bg_sort_option"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_lg">
+
+        <ImageView
+            android:id="@+id/icon_level"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="按难度排序"
+            android:src="@drawable/ic_sort_level"
+            app:tint="@color/icon_secondary" />
+
+        <TextView
+            android:id="@+id/text_level"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_weight="1"
+            android:text="@string/sort_by_level"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body_large" />
+
+        <ImageView
+            android:id="@+id/check_level"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="已选中"
+            android:src="@drawable/ic_check"
+            android:visibility="gone"
+            app:tint="@color/icon_accent" />
+    </LinearLayout>
+
+    <!-- 按时长排序 -->
+    <LinearLayout
+        android:id="@+id/option_duration"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target_comfortable"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:background="@drawable/selector_bg_sort_option"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_lg">
+
+        <ImageView
+            android:id="@+id/icon_duration"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="按时长排序"
+            android:src="@drawable/ic_sort_duration"
+            app:tint="@color/icon_secondary" />
+
+        <TextView
+            android:id="@+id/text_duration"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_weight="1"
+            android:text="@string/sort_by_duration"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body_large" />
+
+        <ImageView
+            android:id="@+id/check_duration"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="已选中"
+            android:src="@drawable/ic_check"
+            android:visibility="gone"
+            app:tint="@color/icon_accent" />
+    </LinearLayout>
+
+</LinearLayout>

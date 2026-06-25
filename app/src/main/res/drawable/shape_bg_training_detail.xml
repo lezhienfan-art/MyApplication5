@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    训练详情页背景渐变
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:startColor="#F8FCF9"
+        android:endColor="#F2F7F4"
+        android:angle="270" />
+</shape>

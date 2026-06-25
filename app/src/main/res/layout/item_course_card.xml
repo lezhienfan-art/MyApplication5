@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    课程卡片布局 - 基于 list.svg 课程卡片设计
+    设计稿对应: rect w=820 h=180 rx=24 fill="#FFFFFF" filter=cardShadow
+
+    卡片内容:
+    - 左侧: 课程标题 + 难度标签 + 时间/卡路里 + 描述 + 参与人数
+    - 右侧: 课程缩略图 + 播放按钮
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/shape_bg_course_card"
+    android:elevation="4dp"
+    android:padding="14dp"
+    tools:layout_height="160dp">
+
+    <!-- ========== 左侧内容区 ========== -->
+
+    <!-- 课程标题 -->
+    <!-- 设计稿对应: x=30 y=50, font-size=26, font-weight=900, fill="#0A331E" -->
+    <TextView
+        android:id="@+id/tv_course_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_dark_green"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:layout_constraintEnd_toStartOf="@+id/layout_image_area"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="胸肌塑形训练" />
+
+    <!-- 难度标签 - 药丸形状 -->
+    <!-- 设计稿对应: x=210 y=28 w=70 h=26 rx=13, gradient -->
+    <TextView
+        android:id="@+id/tv_badge_level"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/badge_height"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:minWidth="@dimen/badge_width"
+        android:paddingHorizontal="10dp"
+        android:textColor="@color/text_dark_green"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_course_title"
+        tools:background="@drawable/shape_bg_badge_l1"
+        tools:text="L1 入门" />
+
+    <!-- 时间图标 + 文本 -->
+    <!-- 设计稿对应: use(#icon-time) + "20 分钟" -->
+    <LinearLayout
+        android:id="@+id/layout_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_badge_level">
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:contentDescription="@string/unit_minute"
+            android:src="@drawable/ic_calendar_check"
+            app:tint="@color/text_muted_green" />
+
+        <TextView
+            android:id="@+id/tv_duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:textColor="@color/text_dark_green"
+            android:textSize="13sp"
+            tools:text="20 分钟" />
+    </LinearLayout>
+
+    <!-- 课程描述 -->
+    <!-- 设计稿对应: x=30 y=135, font-size=14, fill="#5C7362" -->
+    <TextView
+        android:id="@+id/tv_description"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:textColor="@color/text_muted_green"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toStartOf="@+id/layout_image_area"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layout_time"
+        tools:text="针对胸大肌的塑形训练，提升上半身线条。" />
+
+    <!-- 参与人数: Avatar叠放 + 文字 -->
+    <!-- 设计稿对应: 3个avatar circle + "98,765 人参与" -->
+    <LinearLayout
+        android:id="@+id/layout_participants"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_description">
+
+        <!-- 3个叠加的Avatar占位圆 -->
+        <View
+            android:layout_width="@dimen/avatar_size"
+            android:layout_height="@dimen/avatar_size"
+            android:background="@drawable/shape_bg_avatar_placeholder" />
+
+        <View
+            android:layout_width="@dimen/avatar_size"
+            android:layout_height="@dimen/avatar_size"
+            android:layout_marginStart="-6dp"
+            android:background="@drawable/shape_bg_avatar_placeholder" />
+
+        <View
+            android:layout_width="@dimen/avatar_size"
+            android:layout_height="@dimen/avatar_size"
+            android:layout_marginStart="-6dp"
+            android:background="@drawable/shape_bg_avatar_placeholder" />
+
+        <TextView
+            android:id="@+id/tv_participants"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:textColor="@color/text_hint_gray"
+            android:textSize="12sp"
+            tools:text="98,765 人参与" />
+    </LinearLayout>
+
+    <!-- ========== 右侧图片区域 ========== -->
+    <!-- 设计稿对应: translate(530, 15), rect w=260 h=150 rx=16 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout_image_area"
+        android:layout_width="@dimen/course_image_width"
+        android:layout_height="@dimen/course_image_height"
+        android:background="@drawable/shape_bg_course_image"
+        android:clipToOutline="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- 课程图片 -->
+        <ImageView
+            android:id="@+id/iv_course_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/action_start_exercise"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- 播放按钮 (右下角圆形) -->
+        <!-- 设计稿对应: circle cx=760 cy=90 r=26 fill="#CCFF00" -->
+        <FrameLayout
+            android:id="@+id/btn_play"
+            android:layout_width="@dimen/play_btn_size"
+            android:layout_height="@dimen/play_btn_size"
+            android:layout_marginEnd="6dp"
+            android:layout_marginBottom="6dp"
+            android:background="@drawable/shape_bg_play_btn"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/action_start_exercise"
+                android:padding="6dp"
+                android:src="@drawable/ic_arrow_right_green"
+                app:tint="@color/text_dark_green" />
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

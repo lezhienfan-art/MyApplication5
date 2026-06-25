@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".LoginActivity">
+
+    <ImageView
+        android:id="@+id/iv_background"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/background_login"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shape_bg_text_overlay"
+        android:paddingHorizontal="@dimen/margin_normal"
+        android:paddingVertical="@dimen/spacing_small"
+        android:text="@string/login_title_welcome"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_size_h1"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/tv_subtitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.15"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@+id/tv_subtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_medium"
+        android:background="@drawable/shape_bg_text_overlay"
+        android:paddingHorizontal="@dimen/margin_normal"
+        android:paddingVertical="@dimen/spacing_small"
+        android:text="@string/login_subtitle_desc"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_size_subtitle"
+        app:layout_constraintBottom_toTopOf="@+id/et_account"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_title" />
+
+    <EditText
+        android:id="@+id/et_account"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/input_height"
+        android:layout_marginHorizontal="@dimen/margin_extra_large"
+        android:layout_marginTop="@dimen/margin_huge"
+        android:background="@drawable/selector_bg_input"
+        android:hint="@string/login_hint_account"
+        android:inputType="text"
+        android:paddingHorizontal="@dimen/margin_normal"
+        android:textColor="@color/white"
+        android:textColorHint="@color/white"
+        android:textSize="@dimen/text_size_body"
+        app:layout_constraintBottom_toTopOf="@+id/et_password"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_subtitle"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <EditText
+        android:id="@+id/et_password"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/input_height"
+        android:layout_marginHorizontal="@dimen/margin_extra_large"
+        android:layout_marginTop="@dimen/margin_normal"
+        android:background="@drawable/selector_bg_input"
+        android:hint="@string/login_hint_password"
+        android:inputType="textPassword"
+        android:paddingHorizontal="@dimen/margin_normal"
+        android:textColor="@color/white"
+        android:textColorHint="@color/white"
+        android:textSize="@dimen/text_size_body"
+        app:layout_constraintBottom_toTopOf="@+id/iv_login_btn"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/et_account" />
+
+    <!-- 优化: 注册按钮增大触摸区域至 48dp -->
+    <TextView
+        android:id="@+id/tv_register"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/touch_target_min"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:background="@drawable/shape_bg_register_tag"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/spacing_lg"
+        android:text="@string/login_action_register"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_size_small"
+        app:layout_constraintEnd_toEndOf="@+id/et_password"
+        app:layout_constraintTop_toBottomOf="@+id/et_password" />
+
+    <!-- 优化: 登录按钮增大至 56dp，确保触摸目标达标 -->
+    <ImageView
+        android:id="@+id/iv_login_btn"
+        android:layout_width="@dimen/touch_target_comfortable"
+        android:layout_height="@dimen/touch_target_comfortable"
+        android:layout_marginTop="@dimen/margin_huge"
+        android:background="@drawable/shape_bg_login_btn"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="登录"
+        android:padding="@dimen/spacing_lg"
+        android:src="@drawable/ic_arrow_right"
+        app:layout_constraintBottom_toTopOf="@+id/tv_divider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/et_password"
+        app:tint="@color/brand_green_primary" />
+
+    <TextView
+        android:id="@+id/tv_divider"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/margin_normal"
+        android:text="@string/login_divider_third_party"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_size_small"
+        app:layout_constraintBottom_toTopOf="@+id/ll_social_login"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/ll_social_login"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/margin_huge"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- 优化: 社交登录图标增大至 48dp，符合触摸目标标准 -->
+        <ImageView
+            android:id="@+id/iv_qq_login"
+            android:layout_width="@dimen/touch_target_min"
+            android:layout_height="@dimen/touch_target_min"
+            android:layout_marginEnd="@dimen/margin_large"
+            android:background="@drawable/shape_bg_social_icon"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="QQ登录"
+            android:padding="@dimen/spacing_sm"
+            android:src="@drawable/ic_qq_circle" />
+
+        <ImageView
+            android:id="@+id/iv_wechat_login"
+            android:layout_width="@dimen/touch_target_min"
+            android:layout_height="@dimen/touch_target_min"
+            android:background="@drawable/shape_bg_social_icon"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="微信登录"
+            android:padding="@dimen/spacing_sm"
+            android:src="@drawable/ic_wechat_circle" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

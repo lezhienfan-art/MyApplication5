@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    分类侧边栏单项布局 - 基于 list.svg 分类项设计
+    设计稿对应: translate(0, y*120), rect w=220 h=100 rx=16
+    选中状态: bg=#E6F4D0, 图标区域有特殊背景
+    未选中状态: 图标区域 bg=#EAEFEA, 无外层卡片背景
+    优化: 改进布局结构，确保文字完整显示
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/item_category_root"
+    android:layout_width="match_parent"
+    android:layout_height="100dp"
+    android:paddingStart="6dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="6dp"
+    android:paddingBottom="10dp"
+    tools:background="@drawable/shape_bg_category_selected">
+
+    <!-- 外层背景 (仅选中时显示) -->
+    <View
+        android:id="@+id/bg_selected"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/shape_bg_category_selected"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
+
+    <!-- 图标区域背景 -->
+    <!-- 设计稿对应: rect x=20 y=15 w=40 h=70 rx=20 -->
+    <View
+        android:id="@+id/bg_icon_area"
+        android:layout_width="36dp"
+        android:layout_height="50dp"
+        android:background="@drawable/shape_bg_category_icon_area"
+        android:backgroundTint="@color/category_unselected_bg"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:backgroundTint="@color/category_selected_inner" />
+
+    <!-- 选中指示器小圆点 -->
+    <View
+        android:id="@+id/dot_indicator"
+        android:layout_width="6dp"
+        android:layout_height="6dp"
+        android:background="@drawable/shape_bg_dot_indicator"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/bg_icon_area"
+        app:layout_constraintBottom_toBottomOf="@+id/bg_icon_area"
+        tools:visibility="visible" />
+
+    <!-- 分类图标 -->
+    <ImageView
+        android:id="@+id/iv_category_icon"
+        android:layout_width="28dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="4dp"
+        android:contentDescription="分类图标"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="@+id/bg_icon_area"
+        app:layout_constraintStart_toStartOf="@+id/bg_icon_area"
+        app:layout_constraintTop_toTopOf="@+id/bg_icon_area"
+        app:layout_constraintEnd_toEndOf="@+id/bg_icon_area"
+        tools:src="@drawable/ic_category_chest" />
+
+    <!-- 分类标题 -->
+    <!-- 优化: 使用单行显示，确保完整可见 -->
+    <TextView
+        android:id="@+id/tv_category_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="2dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/text_dark_green"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/bg_icon_area"
+        app:layout_constraintTop_toTopOf="@+id/bg_icon_area"
+        app:layout_constraintBottom_toTopOf="@+id/tv_category_sub"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="胸部" />
+
+    <!-- 分类副标题 -->
+    <!-- 优化: 使用单行显示，确保完整可见 -->
+    <TextView
+        android:id="@+id/tv_category_sub"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/text_muted_green"
+        android:textSize="10sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/bg_icon_area"
+        app:layout_constraintTop_toBottomOf="@+id/tv_category_name"
+        app:layout_constraintBottom_toBottomOf="@+id/bg_icon_area"
+        tools:text="塑造饱满胸肌" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

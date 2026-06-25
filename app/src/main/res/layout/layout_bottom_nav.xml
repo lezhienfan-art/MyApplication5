@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    共享底部导航栏布局
+    通过 <include> 标签在各页面复用，确保样式统一
+    注意: 不使用 ?attr/ 引用，避免 include inflate 时主题属性解析失败
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_bottom_nav"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/bottom_nav_height"
+    android:background="@color/white"
+    android:elevation="@dimen/shadow_elevation_8"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/spacing_sm">
+
+    <!-- 首页 Tab -->
+    <LinearLayout
+        android:id="@+id/tab_home"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="@dimen/bottom_nav_icon_size"
+            android:layout_height="@dimen/bottom_nav_icon_size"
+            android:contentDescription="@string/accessibility_nav_home"
+            android:src="@drawable/ic_nav_home"
+            app:tint="@color/bottom_nav_icon_color" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="@string/nav_home"
+            android:textColor="@color/bottom_nav_text_color"
+            android:textSize="@dimen/bottom_nav_text_size" />
+    </LinearLayout>
+
+    <!-- 锻炼 Tab -->
+    <LinearLayout
+        android:id="@+id/tab_exercise"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="@dimen/bottom_nav_icon_size"
+            android:layout_height="@dimen/bottom_nav_icon_size"
+            android:contentDescription="@string/accessibility_nav_exercise"
+            android:src="@drawable/ic_nav_exercise"
+            app:tint="@color/bottom_nav_icon_color" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="@string/nav_exercise"
+            android:textColor="@color/bottom_nav_text_color"
+            android:textSize="@dimen/bottom_nav_text_size" />
+    </LinearLayout>
+
+    <!-- 我的 Tab -->
+    <LinearLayout
+        android:id="@+id/tab_profile"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="@dimen/bottom_nav_icon_size"
+            android:layout_height="@dimen/bottom_nav_icon_size"
+            android:contentDescription="@string/accessibility_nav_profile"
+            android:src="@drawable/ic_nav_profile"
+            app:tint="@color/bottom_nav_icon_color" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="@string/nav_profile"
+            android:textColor="@color/bottom_nav_text_color"
+            android:textSize="@dimen/bottom_nav_text_size" />
+    </LinearLayout>
+
+</LinearLayout>

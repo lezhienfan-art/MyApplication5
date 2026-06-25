@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 分类侧边栏图标区域背景 - 来自 list.svg: rect w=40 h=70 rx=20 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <solid android:color="@color/category_selected_inner" />
+
+    <corners android:radius="20dp" />
+</shape>

@@ -1,0 +1,230 @@
+<resources>
+    <string name="app_name">FitLife</string>
+    <string name="app_name_fitlife">FitLife</string>
+    <string name="slogan_welcome">运动与恢复不再分离</string>
+    <string name="action_start_exercise">开始运动</string>
+
+    <!-- 登录相关 -->
+    <string name="login_title_welcome">欢迎回来</string>
+    <string name="login_subtitle_desc">登录以获得更好体验</string>
+    <string name="login_hint_account">账号：</string>
+    <string name="login_hint_password">密码：</string>
+    <string name="login_action_register">立即注册</string>
+    <string name="login_divider_third_party">——或使用以下方式登录——</string>
+
+    <!-- 应用名称 -->
+    <string name="app_name_fit">Fit</string>
+    <string name="app_name_life">Life</string>
+
+    <!-- 肌肉标签 - 来自 Main.svg 右侧药丸按钮 -->
+    <string name="label_chest">胸肌</string>
+    <string name="label_abs">腹肌</string>
+    <string name="label_thighs">大腿</string>
+
+    <!-- 主界面卡片 -->
+    <string name="card_today_title">今日训练</string>
+    <string name="card_today_subtitle">开始你的\n今日训练计划</string>
+    <string name="card_recommend_title">推荐训练</string>
+    <string name="card_schedule_title">锻炼安排</string>
+
+    <!-- 底部导航 -->
+    <string name="nav_home">首页</string>
+    <string name="nav_exercise">锻炼</string>
+    <string name="nav_profile">我的</string>
+
+    <!-- ==================== 训练列表页 - 来自 list.svg ==================== -->
+    <string name="training_list_title">全部健身课程</string>
+    <string name="search_hint">搜索课程</string>
+    <string name="search_clear">清除搜索</string>
+    <string name="search_no_result">未找到相关课程</string>
+    <string name="filter">筛选</string>
+    <string name="sort_default">默认排序</string>
+    <string name="sort_by_level">按难度排序</string>
+    <string name="sort_by_duration">按时长排序</string>
+    <string name="sort_dialog_title">选择排序方式</string>
+    <string name="difficulty_all">全部难度</string>
+    <string name="difficulty_dialog_title">选择难度等级</string>
+    <string name="duration_filter">课程时长</string>
+    <string name="duration_dialog_title">选择课程时长</string>
+    <string name="duration_all">全部时长</string>
+    <string name="duration_short">15分钟以内</string>
+    <string name="duration_medium">15–25分钟</string>
+    <string name="duration_long">25分钟以上</string>
+
+    <!-- 分类名称 -->
+    <string name="category_chest">胸部</string>
+    <string name="category_back">背部</string>
+    <string name="category_shoulder">肩部</string>
+    <string name="category_arm">手臂</string>
+    <string name="category_core">核心</string>
+    <string name="category_glute">臀部</string>
+    <string name="category_leg">腿部</string>
+    <string name="category_full_body">全身</string>
+
+    <!-- 分类副标题 -->
+    <string name="category_chest_sub">塑造饱满胸肌</string>
+    <string name="category_back_sub">打造宽厚背部</string>
+    <string name="category_shoulder_sub">强化三角肌</string>
+    <string name="category_arm_sub">肱二头肌/三头肌</string>
+    <string name="category_core_sub">强化腹肌核心</string>
+    <string name="category_glute_sub">紧致翘臀线条</string>
+    <string name="category_leg_sub">强化腿部力量</string>
+    <string name="category_full_body_sub">综合训练计划</string>
+
+    <!-- 难度等级 -->
+    <string name="level_beginner">L1 入门</string>
+    <string name="level_basic">L2 基础</string>
+    <string name="level_advanced">L3 进阶</string>
+
+    <!-- 单位 -->
+    <string name="unit_minute">%d 分钟</string>
+    <string name="unit_kcal">%d 千卡</string>
+    <string name="participants_format">%s 人参与</string>
+
+    <!-- ==================== 无障碍描述 ==================== -->
+    <!-- 顶部导航栏 -->
+    <string name="accessibility_notification">通知</string>
+    <string name="accessibility_menu">菜单</string>
+    <string name="accessibility_back">返回</string>
+    <string name="accessibility_search">搜索</string>
+    <string name="accessibility_filter">筛选</string>
+
+    <!-- 卡片和内容 -->
+    <string name="accessibility_muscle_anatomy">肌肉解剖图</string>
+    <string name="accessibility_today_training">今日训练</string>
+    <string name="accessibility_training_schedule">锻炼安排</string>
+    <string name="accessibility_start_training">开始训练</string>
+
+    <!-- 标签 -->
+    <string name="accessibility_label_chest">胸肌标签</string>
+    <string name="accessibility_label_abs">腹肌标签</string>
+    <string name="accessibility_label_thighs">大腿标签</string>
+
+    <!-- 底部导航 -->
+    <string name="accessibility_nav_home">首页导航</string>
+    <string name="accessibility_nav_exercise">锻炼导航</string>
+    <string name="accessibility_nav_profile">我的导航</string>
+
+    <!-- 训练列表 -->
+    <string name="accessibility_course_card">课程卡片</string>
+    <string name="accessibility_play_button">播放按钮</string>
+    <string name="accessibility_difficulty_badge">难度标签</string>
+    <string name="accessibility_category_item">分类项目</string>
+
+    <!-- 操作反馈 -->
+    <string name="accessibility_loading">加载中</string>
+    <string name="accessibility_error">错误</string>
+    <string name="accessibility_success">成功</string>
+
+    <!-- ==================== 提示信息 ==================== -->
+    <string name="toast_coming_soon">即将开始：%s</string>
+    <string name="toast_no_courses">暂无课程</string>
+    <string name="toast_network_error">网络错误，请重试</string>
+
+    <!-- ==================== 格式化字符串 ==================== -->
+    <string name="format_duration">%d 分钟</string>
+    <string name="format_calories">%d 千卡</string>
+    <string name="format_participants">%s 人参与</string>
+    <string name="format_level" formatted="false">L%d %s</string>
+
+    <!-- ==================== 训练详情页 ==================== -->
+    <string name="training_detail_exercise_name">标准俯卧撑</string>
+    <string name="training_detail_group_count">第 %d 组 / 共 %d 组</string>
+    <string name="training_detail_progress">%d / %d</string>
+    <string name="training_detail_instructions_title">动作要领</string>
+    <string name="training_detail_share">分享</string>
+    <string name="training_detail_timer_complete">计时完成</string>
+    <string name="training_detail_all_groups_done">已完成所有组数</string>
+
+    <!-- ==================== 个人主页 ==================== -->
+    <string name="personal_title">我的</string>
+    <string name="personal_workout_days">已在 FitLife 坚持锻炼 %d 天</string>
+    <string name="personal_duration_label">累计时长</string>
+    <string name="personal_duration_unit">(分钟)</string>
+    <string name="personal_calories_label">消耗热量</string>
+    <string name="personal_calories_unit">(千卡)</string>
+    <string name="personal_courses_label">完成课程</string>
+    <string name="personal_courses_unit">(节)</string>
+    <string name="personal_training_history">训练历史</string>
+    <string name="personal_favorites">我的收藏</string>
+    <string name="personal_help">帮助与反馈</string>
+    <string name="personal_settings">设置</string>
+    <string name="personal_view_detail">查看详情</string>
+
+    <!-- ==================== 训练历史页 ==================== -->
+    <string name="history_title">训练历史</string>
+    <string name="history_count_label">训练次数</string>
+    <string name="history_duration_label">累计时长(分)</string>
+    <string name="history_calories_label">消耗热量(千卡)</string>
+    <string name="history_empty">暂无训练记录</string>
+    <string name="history_date_format">%1$d月%2$d日</string>
+    <string name="history_duration_format">%d 分钟</string>
+    <string name="history_calories_format">%d 千卡</string>
+
+    <!-- ==================== 我的收藏页 ==================== -->
+    <string name="favorites_title">我的收藏</string>
+    <string name="favorites_empty">暂无收藏课程</string>
+    <string name="favorites_empty_hint">在课程详情页点击爱心即可收藏</string>
+    <string name="favorites_remove">取消收藏</string>
+    <string name="favorites_removed">已取消收藏</string>
+    <string name="favorites_added">已添加收藏</string>
+
+    <!-- ==================== 通知页 ==================== -->
+    <string name="notification_title">通知</string>
+    <string name="notification_empty">暂无通知</string>
+    <string name="notification_empty_hint">完成训练后将在这里收到通知</string>
+    <string name="notification_mark_all_read">全部已读</string>
+    <string name="notification_type_reminder">训练提醒</string>
+    <string name="notification_type_achievement">成就达成</string>
+    <string name="notification_type_course">课程更新</string>
+    <string name="notification_type_system">系统通知</string>
+    <string name="notification_time_just_now">刚刚</string>
+    <string name="notification_time_minutes">%d分钟前</string>
+    <string name="notification_time_hours">%d小时前</string>
+    <string name="notification_time_days">%d天前</string>
+
+    <!-- ==================== 设置页 ==================== -->
+    <string name="settings_title">设置</string>
+    <string name="settings_profile_title">个人信息</string>
+    <string name="settings_edit">编辑</string>
+    <string name="settings_username">用户名</string>
+    <string name="settings_gender">性别</string>
+    <string name="settings_age">年龄</string>
+    <string name="settings_gender_male">男</string>
+    <string name="settings_gender_female">女</string>
+    <string name="settings_gender_not_set">未设置</string>
+    <string name="settings_age_not_set">未设置</string>
+    <string name="settings_about_title">关于</string>
+    <string name="settings_version">应用版本</string>
+    <string name="settings_privacy">隐私政策</string>
+    <string name="settings_privacy_msg">隐私政策内容将在后续版本中完善</string>
+    <string name="settings_logout">退出登录</string>
+    <string name="settings_logout_confirm">确定要退出登录吗？</string>
+    <string name="settings_logout_confirm_yes">确定</string>
+    <string name="settings_logout_confirm_no">取消</string>
+    <string name="settings_edit_username_title">修改用户名</string>
+    <string name="settings_edit_age_title">修改年龄</string>
+    <string name="settings_edit_gender_title">选择性别</string>
+    <string name="settings_gender_secret">保持神秘</string>
+    <string name="settings_age_unit">岁</string>
+    <string name="settings_save">保存</string>
+    <string name="settings_saved">已保存</string>
+    <string name="settings_avatar_title">更换头像</string>
+    <string name="settings_avatar_camera">拍照</string>
+    <string name="settings_avatar_gallery">从相册选择</string>
+    <string name="settings_avatar_cancel">取消</string>
+
+    <!-- ==================== 登录页 ==================== -->
+    <string name="login_action_login">登录</string>
+    <string name="login_error_empty_account">请输入账号</string>
+    <string name="login_error_empty_password">请输入密码</string>
+    <string name="login_success">登录成功</string>
+    <string name="login_error_credentials">账号或密码错误</string>
+    <string name="login_qq">QQ登录</string>
+    <string name="login_wechat">微信登录</string>
+    <string name="login_developing">注册功能开发中</string>
+
+    <!-- ==================== 通用 ==================== -->
+    <string name="action_share">分享</string>
+    <string name="action_settings">设置</string>
+</resources>

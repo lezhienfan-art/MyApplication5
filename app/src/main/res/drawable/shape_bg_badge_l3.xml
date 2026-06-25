@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 难度标签 L3 - 来自 list.svg: #FFEBB5 → #FFD670 rx=13 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <gradient
+        android:startColor="@color/badge_l3_start"
+        android:endColor="@color/badge_l3_end"
+        android:angle="0" />
+
+    <corners android:radius="@dimen/badge_corner" />
+</shape>

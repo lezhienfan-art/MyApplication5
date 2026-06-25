@@ -1,0 +1,208 @@
+<resources>
+    <!-- ==================== 间距系统 ==================== -->
+    <!-- 基础间距单位: 4dp -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    <dimen name="spacing_xl">20dp</dimen>
+    <dimen name="spacing_2xl">24dp</dimen>
+    <dimen name="spacing_3xl">32dp</dimen>
+    <dimen name="spacing_4xl">40dp</dimen>
+    <dimen name="spacing_5xl">48dp</dimen>
+    <dimen name="spacing_6xl">64dp</dimen>
+
+    <!-- 页面边距 -->
+    <dimen name="page_margin_horizontal">16dp</dimen>
+    <dimen name="page_margin_vertical">24dp</dimen>
+
+    <!-- 卡片内边距 -->
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_padding_large">24dp</dimen>
+
+    <!-- 组件间距 -->
+    <dimen name="component_spacing">12dp</dimen>
+    <dimen name="section_spacing">24dp</dimen>
+    <dimen name="group_spacing">16dp</dimen>
+
+    <!-- ==================== 圆角系统 ==================== -->
+    <!-- 基础圆角 -->
+    <dimen name="radius_xs">4dp</dimen>
+    <dimen name="radius_sm">8dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_xl">20dp</dimen>
+    <dimen name="radius_2xl">24dp</dimen>
+    <dimen name="radius_3xl">32dp</dimen>
+    <dimen name="radius_full">999dp</dimen>
+
+    <!-- 组件圆角 -->
+    <dimen name="button_corner_radius">24dp</dimen>
+    <dimen name="input_corner_radius">12dp</dimen>
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="chip_corner_radius">20dp</dimen>
+    <dimen name="badge_corner_radius">12dp</dimen>
+
+    <!-- ==================== 图标尺寸系统 ==================== -->
+    <dimen name="icon_size_xs">12dp</dimen>
+    <dimen name="icon_size_sm">16dp</dimen>
+    <dimen name="icon_size_md">20dp</dimen>
+    <dimen name="icon_size_lg">24dp</dimen>
+    <dimen name="icon_size_xl">32dp</dimen>
+    <dimen name="icon_size_2xl">48dp</dimen>
+    <dimen name="icon_size_3xl">64dp</dimen>
+
+    <!-- ==================== 按钮尺寸系统 ==================== -->
+    <!-- 按钮高度 -->
+    <dimen name="btn_height_sm">32dp</dimen>
+    <dimen name="btn_height_md">40dp</dimen>
+    <dimen name="btn_height_lg">48dp</dimen>
+    <dimen name="btn_height_xl">56dp</dimen>
+
+    <!-- 按钮内边距 -->
+    <dimen name="btn_padding_horizontal">16dp</dimen>
+    <dimen name="btn_padding_vertical">12dp</dimen>
+    <dimen name="btn_padding_horizontal_large">24dp</dimen>
+
+    <!-- ==================== 输入框尺寸系统 ==================== -->
+    <dimen name="input_height">48dp</dimen>
+    <dimen name="input_height_small">40dp</dimen>
+    <dimen name="input_height_large">56dp</dimen>
+    <dimen name="input_padding_horizontal">16dp</dimen>
+    <dimen name="input_padding_vertical">12dp</dimen>
+
+    <!-- ==================== 卡片尺寸系统 ==================== -->
+    <dimen name="card_min_height">120dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="card_elevation_pressed">4dp</dimen>
+
+    <!-- ==================== 文字大小系统 ==================== -->
+    <!-- 标题文字 -->
+    <dimen name="text_size_display">36sp</dimen>
+    <dimen name="text_size_h1">28sp</dimen>
+    <dimen name="text_size_h2">24sp</dimen>
+    <dimen name="text_size_h3">20sp</dimen>
+    <dimen name="text_size_h4">18sp</dimen>
+
+    <!-- 正文文字 -->
+    <dimen name="text_size_body_large">16sp</dimen>
+    <dimen name="text_size_body">14sp</dimen>
+    <dimen name="text_size_body_small">12sp</dimen>
+
+    <!-- 辅助文字 -->
+    <dimen name="text_size_small">12sp</dimen>
+    <dimen name="text_size_caption">11sp</dimen>
+    <dimen name="text_size_micro">10sp</dimen>
+
+    <!-- 按钮文字 -->
+    <dimen name="text_size_button_large">16sp</dimen>
+    <dimen name="text_size_button">14sp</dimen>
+    <dimen name="text_size_button_small">12sp</dimen>
+
+    <!-- ==================== 行高系统 ==================== -->
+    <dimen name="line_height_tight">1.2</dimen>
+    <dimen name="line_height_normal">1.4</dimen>
+    <dimen name="line_height_relaxed">1.6</dimen>
+
+    <!-- ==================== 阴影系统 ==================== -->
+    <dimen name="shadow_elevation_1">1dp</dimen>
+    <dimen name="shadow_elevation_2">2dp</dimen>
+    <dimen name="shadow_elevation_3">3dp</dimen>
+    <dimen name="shadow_elevation_4">4dp</dimen>
+    <dimen name="shadow_elevation_6">6dp</dimen>
+    <dimen name="shadow_elevation_8">8dp</dimen>
+
+    <!-- ==================== 动画时长 ==================== -->
+    <dimen name="animation_duration_fast">150</dimen>
+    <dimen name="animation_duration_normal">300</dimen>
+    <dimen name="animation_duration_slow">500</dimen>
+
+    <!-- ==================== 触摸目标尺寸 ==================== -->
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="touch_target_comfortable">56dp</dimen>
+
+    <!-- ==================== 应用特定尺寸 ==================== -->
+    <!-- 底部导航栏 -->
+    <dimen name="bottom_nav_height">56dp</dimen>
+    <dimen name="bottom_nav_icon_size">24dp</dimen>
+    <dimen name="bottom_nav_text_size">10sp</dimen>
+
+    <!-- 顶部栏 -->
+    <dimen name="top_bar_height">56dp</dimen>
+    <dimen name="status_bar_height">24dp</dimen>
+
+    <!-- Logo -->
+    <dimen name="logo_size">80dp</dimen>
+    <dimen name="logo_size_small">48dp</dimen>
+
+    <!-- 头像 -->
+    <dimen name="avatar_size_sm">32dp</dimen>
+    <dimen name="avatar_size_md">40dp</dimen>
+    <dimen name="avatar_size_lg">56dp</dimen>
+    <dimen name="avatar_size_xl">80dp</dimen>
+
+    <!-- ==================== 肌肉解剖图 ==================== -->
+    <dimen name="muscle_image_height">400dp</dimen>
+    <dimen name="label_pill_width">81dp</dimen>
+    <dimen name="label_pill_height">41dp</dimen>
+
+    <!-- ==================== 训练列表页尺寸 - 来自 list.svg ==================== -->
+    <!-- 顶部栏 -->
+    <dimen name="training_top_bar_height">60dp</dimen>
+    <dimen name="back_btn_size">36dp</dimen>
+    <dimen name="search_bar_height">42dp</dimen>
+
+    <!-- 分类侧边栏 -->
+    <dimen name="category_sidebar_width">100dp</dimen>
+    <dimen name="category_item_height">100dp</dimen>
+    <dimen name="category_icon_size">36dp</dimen>
+
+    <!-- 筛选芯片 -->
+    <dimen name="chip_height">36dp</dimen>
+
+    <!-- 课程卡片 -->
+    <dimen name="course_card_height">180dp</dimen>
+    <dimen name="course_image_width">100dp</dimen>
+    <dimen name="course_image_height">100dp</dimen>
+    <dimen name="course_image_corner">16dp</dimen>
+
+    <!-- 难度标签 -->
+    <dimen name="badge_width">70dp</dimen>
+    <dimen name="badge_height">26dp</dimen>
+
+    <!-- 播放按钮 -->
+    <dimen name="play_btn_size">28dp</dimen>
+
+    <!-- Avatar -->
+    <dimen name="avatar_size">22dp</dimen>
+
+    <!-- 旧的尺寸名称（保持兼容性） -->
+    <!-- 旧的间距尺寸 -->
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
+
+    <!-- 旧的边距尺寸 -->
+    <dimen name="margin_small">8dp</dimen>
+    <dimen name="margin_normal">16dp</dimen>
+    <dimen name="margin_large">24dp</dimen>
+    <dimen name="margin_extra_large">32dp</dimen>
+    <dimen name="margin_huge">64dp</dimen>
+
+    <!-- 旧的文字大小 -->
+    <dimen name="text_size_subtitle">18sp</dimen>
+
+    <!-- 旧的圆角尺寸 -->
+    <dimen name="badge_corner">13dp</dimen>
+    <dimen name="course_card_corner">24dp</dimen>
+    <dimen name="tag_corner_radius">12dp</dimen>
+    <dimen name="label_corner_radius">20dp</dimen>
+
+    <!-- 旧的按钮尺寸 -->
+    <dimen name="btn_height_large">48dp</dimen>
+    <dimen name="btn_width_large">160dp</dimen>
+    <dimen name="btn_corner_radius">24dp</dimen>
+
+    <!-- 旧的登录界面尺寸 -->
+    <dimen name="login_btn_size">64dp</dimen>
+    <dimen name="social_icon_size">40dp</dimen>
+</resources>

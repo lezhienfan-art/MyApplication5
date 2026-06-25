@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 选择年龄底部弹出面板 - 滑动选择 -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/shape_bg_bottom_sheet"
+    android:paddingBottom="@dimen/spacing_3xl">
+
+    <!-- 拖拽指示器 -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:layout_marginBottom="@dimen/spacing_sm"
+        android:background="@drawable/shape_bg_drag_handle" />
+
+    <!-- 标题 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_2xl"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:layout_marginBottom="@dimen/spacing_2xl"
+        android:text="@string/settings_edit_age_title"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_size_h3"
+        android:textStyle="bold" />
+
+    <!-- 年龄显示 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_marginBottom="@dimen/spacing_lg">
+
+        <TextView
+            android:id="@+id/tv_age_display"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="25"
+            android:textColor="@color/brand_green_medium"
+            android:textSize="56sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="@string/settings_age_unit"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_size_body" />
+    </LinearLayout>
+
+    <!-- 滑动条 -->
+    <SeekBar
+        android:id="@+id/seekbar_age"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_2xl"
+        android:max="100"
+        android:min="10"
+        android:progress="25"
+        android:progressTint="@color/brand_green_medium"
+        android:thumbTint="@color/brand_green_medium" />
+
+    <!-- 范围提示 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_2xl"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="10"
+            android:textColor="@color/text_hint_gray"
+            android:textSize="@dimen/text_size_body_small" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="end"
+            android:text="110"
+            android:textColor="@color/text_hint_gray"
+            android:textSize="@dimen/text_size_body_small" />
+    </LinearLayout>
+
+    <!-- 按钮区域 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_2xl"
+        android:layout_marginHorizontal="@dimen/spacing_2xl"
+        android:orientation="horizontal">
+
+        <!-- 取消按钮 -->
+        <TextView
+            android:id="@+id/btn_cancel"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/touch_target_comfortable"
+            android:layout_marginEnd="@dimen/spacing_sm"
+            android:layout_weight="1"
+            android:background="@drawable/shape_bg_btn_secondary"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="@string/settings_logout_confirm_no"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body_large"
+            android:textStyle="bold" />
+
+        <!-- 确定按钮 -->
+        <TextView
+            android:id="@+id/btn_confirm"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/touch_target_comfortable"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:layout_weight="1"
+            android:background="@drawable/shape_bg_btn_primary"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="@string/settings_save"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_size_body_large"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

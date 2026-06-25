@@ -1,0 +1,188 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ==================== 基础应用主题 ==================== -->
+    <style name="Base.Theme.MyApplication" parent="Theme.Material3.Light.NoActionBar">
+        <!-- 品牌主色 -->
+        <item name="colorPrimary">@color/brand_green_medium</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- 次要色 -->
+        <item name="colorSecondary">@color/brand_blue</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- 强调色 -->
+        <item name="colorTertiary">@color/accent_yellow</item>
+        <item name="colorOnTertiary">@color/black</item>
+
+        <!-- 背景色 -->
+        <item name="android:colorBackground">@color/bg_page_light</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+
+        <!-- 表面色 -->
+        <item name="colorSurface">@color/card_bg_primary</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <!-- 错误色 -->
+        <item name="colorError">@color/state_error</item>
+        <item name="colorOnError">@color/white</item>
+
+        <!-- 状态栏 -->
+        <item name="android:statusBarColor">@color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- 导航栏 -->
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- 字体 -->
+        <item name="android:fontFamily">sans-serif</item>
+
+        <!-- 触摸反馈 -->
+        <item name="android:selectableItemBackground">?attr/selectableItemBackground</item>
+        <item name="android:selectableItemBackgroundBorderless">?attr/selectableItemBackgroundBorderless</item>
+    </style>
+
+    <!-- ==================== 主应用主题 ==================== -->
+    <style name="Theme.MyApplication" parent="Base.Theme.MyApplication" />
+
+    <!-- ==================== 按钮样式 ==================== -->
+    <!-- 主要按钮 -->
+    <style name="Widget.MyApplication.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/brand_green_medium</item>
+        <item name="android:textColor">@color/text_on_primary</item>
+        <item name="android:textSize">@dimen/text_size_button</item>
+        <item name="cornerRadius">@dimen/button_corner_radius</item>
+        <item name="android:minHeight">@dimen/btn_height_md</item>
+        <item name="android:paddingLeft">@dimen/btn_padding_horizontal</item>
+        <item name="android:paddingRight">@dimen/btn_padding_horizontal</item>
+    </style>
+
+    <!-- 次要按钮 -->
+    <style name="Widget.MyApplication.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/brand_green_medium</item>
+        <item name="android:textColor">@color/brand_green_medium</item>
+        <item name="android:textSize">@dimen/text_size_button</item>
+        <item name="cornerRadius">@dimen/button_corner_radius</item>
+        <item name="android:minHeight">@dimen/btn_height_md</item>
+    </style>
+
+    <!-- 文字按钮 -->
+    <style name="Widget.MyApplication.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/brand_green_medium</item>
+        <item name="android:textSize">@dimen/text_size_button</item>
+    </style>
+
+    <!-- ==================== 输入框样式 ==================== -->
+    <style name="Widget.MyApplication.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/brand_green_medium</item>
+        <item name="boxBackgroundColor">@color/input_bg_normal</item>
+        <item name="boxCornerRadiusTopStart">@dimen/input_corner_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/input_corner_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/input_corner_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/input_corner_radius</item>
+        <item name="android:minHeight">@dimen/input_height</item>
+        <item name="hintTextColor">@color/brand_green_medium</item>
+        <item name="android:textColorHint">@color/text_tertiary</item>
+    </style>
+
+    <!-- ==================== 卡片样式 ==================== -->
+    <style name="Widget.MyApplication.CardView" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/card_bg_primary</item>
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="contentPadding">@dimen/card_padding</item>
+    </style>
+
+    <!-- ==================== 文字样式 ==================== -->
+    <!-- 显示文字 -->
+    <style name="TextAppearance.MyApplication.Display" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:textSize">@dimen/text_size_display</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <!-- 标题文字 -->
+    <style name="TextAppearance.MyApplication.Headline" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:textSize">@dimen/text_size_h1</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.MyApplication.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">@dimen/text_size_h3</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 正文文字 -->
+    <style name="TextAppearance.MyApplication.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">@dimen/text_size_body</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:lineSpacingMultiplier">1.4</item>
+    </style>
+
+    <style name="TextAppearance.MyApplication.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">@dimen/text_size_body_small</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- 标签文字 -->
+    <style name="TextAppearance.MyApplication.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">@dimen/text_size_button</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- ==================== 底部导航栏样式 ==================== -->
+    <style name="Widget.MyApplication.BottomNavigation" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">@color/white</item>
+        <item name="android:elevation">@dimen/shadow_elevation_8</item>
+        <item name="itemIconTint">@color/bottom_nav_icon_color</item>
+        <item name="itemTextColor">@color/bottom_nav_text_color</item>
+    </style>
+
+    <!-- ==================== 芯片样式 ==================== -->
+    <style name="Widget.MyApplication.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeColor">@color/chip_border</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipCornerRadius">@dimen/chip_corner_radius</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_size_body_small</item>
+        <item name="android:minHeight">@dimen/chip_height</item>
+    </style>
+
+    <!-- ==================== 徽章样式 ==================== -->
+    <style name="Widget.MyApplication.Badge" parent="Widget.Material3.Badge">
+        <item name="backgroundColor">@color/brand_green_medium</item>
+        <item name="android:textColor">@color/text_on_primary</item>
+        <item name="android:textSize">@dimen/text_size_micro</item>
+    </style>
+
+    <!-- ==================== 分割线样式 ==================== -->
+    <style name="Widget.MyApplication.Divider" parent="android:Widget">
+        <item name="android:background">@color/divider</item>
+        <item name="android:height">1dp</item>
+    </style>
+
+    <!-- ==================== BottomSheet 样式 ==================== -->
+    <style name="Theme.FitLife.BottomSheet" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.FitLife.BottomSheet</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/white</item>
+    </style>
+
+    <style name="Widget.FitLife.BottomSheet" parent="Widget.Design.BottomSheet.Modal">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.FitLife.BottomSheet</item>
+        <item name="android:backgroundTint">@android:color/transparent</item>
+    </style>
+
+    <style name="ShapeAppearance.FitLife.BottomSheet" parent="">
+        <item name="cornerSizeTopLeft">@dimen/radius_2xl</item>
+        <item name="cornerSizeTopRight">@dimen/radius_2xl</item>
+    </style>
+
+</resources>

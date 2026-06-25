@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 难度标签 L2 - 来自 list.svg: #B8F28B → #9EEB5A rx=13 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <gradient
+        android:startColor="@color/badge_l2_start"
+        android:endColor="@color/badge_l2_end"
+        android:angle="0" />
+
+    <corners android:radius="@dimen/badge_corner" />
+</shape>

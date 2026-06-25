@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    收藏图标 - 书签样式
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- 书签 -->
+    <path
+        android:pathData="M6,4 L18,4 C19.1,4 20,4.9 20,6 L20,20 L12,15 L4,20 L4,6 C4,4.9 4.9,4 6,4 Z M6,18 L12,13.5 L18,18 L18,6 L6,6 L6,18 Z"
+        android:fillColor="#006400" />
+</vector>

@@ -1,0 +1,144 @@
+<resources>
+    <!-- ==================== 基础颜色 ==================== -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- ==================== 品牌主色系统 ==================== -->
+    <!-- 主绿色 - 用于主要按钮、强调元素 -->
+    <color name="brand_green_primary">#8DC335</color>
+    <color name="brand_green_dark">#014F0A</color>
+    <color name="brand_green_medium">#009951</color>
+    <color name="brand_green_bright">#33C944</color>
+    <color name="brand_green_light">#E2F2E9</color>
+
+    <!-- 辅助蓝色 - 用于链接、次要操作 -->
+    <color name="brand_blue">#0021B7</color>
+    <color name="brand_blue_light">#E8F0FE</color>
+
+    <!-- 强调色 - 用于标签、徽章 -->
+    <color name="accent_yellow">#CCFF00</color>
+    <color name="accent_yellow_light">#D6FF59</color>
+    <color name="accent_orange">#FF9800</color>
+    <color name="accent_red">#F44336</color>
+
+    <!-- ==================== 背景颜色系统 ==================== -->
+    <!-- 页面背景 -->
+    <color name="bg_page_light">#F4FAF6</color>
+    <color name="bg_page_dark">#1A1A1A</color>
+
+    <!-- 卡片背景 -->
+    <color name="card_bg_primary">#FFFFFF</color>
+    <color name="card_bg_secondary">#F8FCF9</color>
+    <color name="card_bg_green_light">#E2F2E9</color>
+    <color name="card_bg_checkbox">#F7F7F7</color>
+
+    <!-- 输入框背景 -->
+    <color name="input_bg_normal">#F5F5F5</color>
+    <color name="input_bg_focused">#FFFFFF</color>
+    <color name="input_bg_error">#FFF5F5</color>
+
+    <!-- ==================== 文字颜色系统 ==================== -->
+    <!-- 主要文字 -->
+    <color name="text_primary">#1A3322</color>
+    <!-- 优化: 加深文字颜色，确保 WCAG 4.5:1 对比度 -->
+    <color name="text_secondary">#4A5E4F</color>
+    <color name="text_tertiary">#767676</color>
+    <color name="text_disabled">#CCCCCC</color>
+
+    <!-- 特殊文字 -->
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="text_on_accent">#000000</color>
+    <!-- 优化: 链接颜色加深以确保对比度 -->
+    <color name="text_link">#001A8F</color>
+    <color name="text_error">#D32F2F</color>
+
+    <!-- ==================== 边框和分割线 ==================== -->
+    <color name="border_light">#E0E0E0</color>
+    <color name="border_medium">#D0D0D0</color>
+    <color name="border_dark">#BDBDBD</color>
+    <color name="divider">#EEEEEE</color>
+
+    <!-- ==================== 图标颜色系统 ==================== -->
+    <color name="icon_primary">#1A3322</color>
+    <!-- 优化: 加深图标颜色，确保对比度 -->
+    <color name="icon_secondary">#4A5E4F</color>
+    <color name="icon_disabled">#CCCCCC</color>
+    <color name="icon_accent">#009951</color>
+    <color name="icon_blue_dot">#377FFC</color>
+
+    <!-- ==================== 状态颜色 ==================== -->
+    <!-- 成功状态 -->
+    <color name="state_success">#4CAF50</color>
+    <color name="state_success_light">#E8F5E9</color>
+
+    <!-- 警告状态 -->
+    <color name="state_warning">#FF9800</color>
+    <color name="state_warning_light">#FFF3E0</color>
+
+    <!-- 错误状态 -->
+    <color name="state_error">#F44336</color>
+    <color name="state_error_light">#FFEBEE</color>
+
+    <!-- 信息状态 -->
+    <color name="state_info">#2196F3</color>
+    <color name="state_info_light">#E3F2FD</color>
+
+    <!-- ==================== 覆盖层/半透明 ==================== -->
+    <color name="overlay_dark">#80000000</color>
+    <color name="overlay_medium">#4D000000</color>
+    <color name="overlay_light">#1A000000</color>
+
+    <!-- 旧的半透明颜色（保持兼容性） -->
+    <color name="black_overlay_dark">#80000000</color>
+    <color name="black_overlay_light">#4D000000</color>
+
+    <!-- ==================== 训练列表页颜色 - 来自 list.svg ==================== -->
+    <!-- 页面背景渐变 -->
+    <color name="bg_list_top">#F8FCF9</color>
+    <color name="bg_list_bottom">#EDF5EF</color>
+
+    <!-- 主文字色 -->
+    <color name="text_dark_green">#0A331E</color>
+    <!-- 优化: 加深文字颜色，确保 WCAG 4.5:1 对比度 -->
+    <color name="text_muted_green">#4A5E4F</color>
+    <color name="text_hint_gray">#767676</color>
+
+    <!-- 分类侧边栏 -->
+    <color name="category_selected_bg">#E6F4D0</color>
+    <color name="category_selected_inner">#D5E8CD</color>
+    <color name="category_unselected_bg">#EAEFEA</color>
+
+    <!-- 难度标签渐变 -->
+    <color name="badge_l1_start">#D5F5A3</color>
+    <color name="badge_l1_end">#C2F077</color>
+    <color name="badge_l2_start">#B8F28B</color>
+    <color name="badge_l2_end">#9EEB5A</color>
+    <color name="badge_l3_start">#FFEBB5</color>
+    <color name="badge_l3_end">#FFD670</color>
+
+    <!-- 筛选芯片 -->
+    <color name="chip_bg">#EAF2EB</color>
+    <color name="chip_border">#E0EFE8</color>
+
+    <!-- 播放按钮 -->
+    <color name="play_btn_green">#CCFF00</color>
+
+    <!-- 课程卡片 -->
+    <color name="card_image_placeholder">#D3DDD6</color>
+    <color name="card_image_overlay">#C5D1C8</color>
+
+    <!-- Avatar 占位 -->
+    <color name="avatar_placeholder">#D1E2D8</color>
+
+    <!-- ==================== 阴影颜色 ==================== -->
+    <color name="shadow_light">#1A000000</color>
+    <color name="shadow_medium">#33000000</color>
+    <color name="shadow_dark">#4D000000</color>
+
+    <!-- 旧的卡片背景颜色（保持兼容性） -->
+    <color name="card_bg_white_warm">#FFFBFB</color>
+
+    <!-- 旧的标签背景颜色（保持兼容性） -->
+    <color name="label_bg_yellow_green">#CCFF00</color>
+</resources>

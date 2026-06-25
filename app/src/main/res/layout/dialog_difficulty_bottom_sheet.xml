@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    难度筛选底部弹出面板 - 现代化设计
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/shape_bg_bottom_sheet"
+    android:paddingBottom="@dimen/spacing_3xl">
+
+    <!-- 拖拽指示器 -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:layout_marginBottom="@dimen/spacing_sm"
+        android:background="@drawable/shape_bg_drag_handle" />
+
+    <!-- 标题区域 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_2xl"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:layout_marginBottom="@dimen/spacing_lg"
+        android:text="@string/difficulty_dialog_title"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_size_h3"
+        android:textStyle="bold" />
+
+    <!-- 全部难度 -->
+    <LinearLayout
+        android:id="@+id/option_all"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target_comfortable"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:background="@drawable/selector_bg_sort_option"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_lg">
+
+        <ImageView
+            android:id="@+id/icon_all"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="@string/difficulty_all"
+            android:src="@drawable/ic_difficulty_all"
+            app:tint="@color/icon_secondary" />
+
+        <TextView
+            android:id="@+id/text_all"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_weight="1"
+            android:text="@string/difficulty_all"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body_large" />
+
+        <ImageView
+            android:id="@+id/check_all"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="已选中"
+            android:src="@drawable/ic_check"
+            android:visibility="gone"
+            app:tint="@color/icon_accent" />
+    </LinearLayout>
+
+    <!-- L1 入门 -->
+    <LinearLayout
+        android:id="@+id/option_l1"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target_comfortable"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:background="@drawable/selector_bg_sort_option"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_lg">
+
+        <ImageView
+            android:id="@+id/icon_l1"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="@string/level_beginner"
+            android:src="@drawable/ic_difficulty_l1"
+            app:tint="@color/icon_secondary" />
+
+        <TextView
+            android:id="@+id/text_l1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_weight="1"
+            android:text="@string/level_beginner"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body_large" />
+
+        <ImageView
+            android:id="@+id/check_l1"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="已选中"
+            android:src="@drawable/ic_check"
+            android:visibility="gone"
+            app:tint="@color/icon_accent" />
+    </LinearLayout>
+
+    <!-- L2 基础 -->
+    <LinearLayout
+        android:id="@+id/option_l2"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target_comfortable"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:background="@drawable/selector_bg_sort_option"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_lg">
+
+        <ImageView
+            android:id="@+id/icon_l2"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="@string/level_basic"
+            android:src="@drawable/ic_difficulty_l2"
+            app:tint="@color/icon_secondary" />
+
+        <TextView
+            android:id="@+id/text_l2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_weight="1"
+            android:text="@string/level_basic"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body_large" />
+
+        <ImageView
+            android:id="@+id/check_l2"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="已选中"
+            android:src="@drawable/ic_check"
+            android:visibility="gone"
+            app:tint="@color/icon_accent" />
+    </LinearLayout>
+
+    <!-- L3 进阶 -->
+    <LinearLayout
+        android:id="@+id/option_l3"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target_comfortable"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:background="@drawable/selector_bg_sort_option"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_lg">
+
+        <ImageView
+            android:id="@+id/icon_l3"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="@string/level_advanced"
+            android:src="@drawable/ic_difficulty_l3"
+            app:tint="@color/icon_secondary" />
+
+        <TextView
+            android:id="@+id/text_l3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_weight="1"
+            android:text="@string/level_advanced"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body_large" />
+
+        <ImageView
+            android:id="@+id/check_l3"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="已选中"
+            android:src="@drawable/ic_check"
+            android:visibility="gone"
+            app:tint="@color/icon_accent" />
+    </LinearLayout>
+
+</LinearLayout>

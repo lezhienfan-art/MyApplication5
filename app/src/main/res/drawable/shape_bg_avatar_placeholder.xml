@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avatar 占位圆 - 来自 list.svg: circle r=12 fill="#D1E2D8" stroke="#FFFFFF" -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <solid android:color="@color/avatar_placeholder" />
+
+    <stroke
+        android:width="2dp"
+        android:color="@color/white" />
+
+    <size
+        android:width="@dimen/avatar_size"
+        android:height="@dimen/avatar_size" />
+</shape>

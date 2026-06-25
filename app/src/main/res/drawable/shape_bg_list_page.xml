@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 训练列表页背景渐变 - 来自 list.svg: #F8FCF9 → #EDF5EF -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <gradient
+        android:startColor="@color/bg_list_top"
+        android:endColor="@color/bg_list_bottom"
+        android:angle="270" />
+</shape>

@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    主界面布局 - 基于 aim/Main.svg 设计稿
+    设计稿尺寸: 345 x 851dp
+    配色: 绿色自然主题
+    优化: 应用Material Design 3设计规范
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_page_light"
+    android:fitsSystemWindows="true"
+    tools:context=".MainActivity">
+
+    <!-- ==================== 顶部导航栏 ==================== -->
+    <!-- 优化: 使用标准顶部栏高度，改进间距和触摸目标 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout_header"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/top_bar_height"
+        android:paddingHorizontal="@dimen/page_margin_horizontal"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- 通知铃铛图标 (左侧) -->
+        <!-- 优化: 增加触摸目标大小，改进内容描述 -->
+        <ImageView
+            android:id="@+id/iv_notification"
+            android:layout_width="@dimen/touch_target_min"
+            android:layout_height="@dimen/touch_target_min"
+            android:contentDescription="通知"
+            android:padding="@dimen/spacing_sm"
+            android:src="@drawable/ic_notification_bell"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_primary" />
+
+        <!-- 应用标题 Fit | Life (居中) -->
+        <!-- 优化: 使用更合适的标题大小，改进字间距 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name_fit"
+                android:textColor="@color/brand_blue"
+                android:textSize="@dimen/text_size_h2"
+                android:textStyle="bold"
+                android:letterSpacing="-0.02" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name_life"
+                android:textColor="@color/brand_green_bright"
+                android:textSize="@dimen/text_size_h2"
+                android:textStyle="bold"
+                android:letterSpacing="-0.02" />
+        </LinearLayout>
+
+        <!-- 汉堡菜单图标 (右侧) -->
+        <!-- 优化: 增加触摸目标大小，改进内容描述 -->
+        <ImageView
+            android:id="@+id/iv_menu"
+            android:layout_width="@dimen/touch_target_min"
+            android:layout_height="@dimen/touch_target_min"
+            android:contentDescription="菜单"
+            android:padding="@dimen/spacing_sm"
+            android:src="@drawable/ic_menu_hamburger"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/icon_primary" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ==================== 可滚动内容区 ==================== -->
+    <!-- 优化: 改进滚动行为和间距 -->
+    <ScrollView
+        android:id="@+id/scroll_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        app:layout_constraintBottom_toTopOf="@+id/layout_bottom_nav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layout_header">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/page_margin_horizontal"
+            android:paddingBottom="@dimen/spacing_2xl">
+
+            <!-- ========== 主卡片：肌肉解剖图 ========== -->
+            <!-- 优化: 改进卡片样式和间距 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_muscle_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:background="@drawable/shape_bg_muscle_card"
+                android:elevation="@dimen/card_elevation"
+                android:paddingBottom="@dimen/card_padding"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <!-- 肌肉解剖图主体 -->
+                <ImageView
+                    android:id="@+id/iv_muscle_anatomy"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/muscle_image_height"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="肌肉解剖图"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/img_muscle_anatomy"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- 标签：胸肌 (右侧药丸按钮1) -->
+                <!-- 优化: 改进标签样式和触摸目标 -->
+                <TextView
+                    android:id="@+id/tv_label_chest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/label_pill_height"
+                    android:background="@drawable/shape_bg_yellow_label"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="@dimen/spacing_lg"
+                    android:text="@string/label_chest"
+                    android:textColor="@color/text_on_accent"
+                    android:textSize="@dimen/text_size_body"
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_dot_blue"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_muscle_anatomy"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.85"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/iv_muscle_anatomy"
+                    app:layout_constraintVertical_bias="0.25" />
+
+                <!-- 标签：腹肌 (右侧药丸按钮2) -->
+                <TextView
+                    android:id="@+id/tv_label_abs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/label_pill_height"
+                    android:background="@drawable/shape_bg_yellow_label"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="@dimen/spacing_lg"
+                    android:text="@string/label_abs"
+                    android:textColor="@color/text_on_accent"
+                    android:textSize="@dimen/text_size_body"
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_dot_blue"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_muscle_anatomy"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.85"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/iv_muscle_anatomy"
+                    app:layout_constraintVertical_bias="0.45" />
+
+                <!-- 标签：大腿 (右侧药丸按钮3) -->
+                <TextView
+                    android:id="@+id/tv_label_thighs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/label_pill_height"
+                    android:background="@drawable/shape_bg_yellow_label"
+                    android:drawablePadding="@dimen/spacing_sm"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="@dimen/spacing_lg"
+                    android:text="@string/label_thighs"
+                    android:textColor="@color/text_on_accent"
+                    android:textSize="@dimen/text_size_body"
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_dot_blue"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_muscle_anatomy"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.85"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/iv_muscle_anatomy"
+                    app:layout_constraintVertical_bias="0.65" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ========== 底部双卡片区 ========== -->
+            <!-- 优化: 改进卡片间距和样式 -->
+
+            <!-- 左卡片：今日训练 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_today_training"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:background="@drawable/shape_bg_white_card"
+                android:elevation="@dimen/card_elevation"
+                android:minHeight="@dimen/card_min_height"
+                android:padding="@dimen/card_padding"
+                app:layout_constraintEnd_toStartOf="@+id/card_recommend_training"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/card_muscle_body">
+
+                <TextView
+                    android:id="@+id/tv_today_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/card_today_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_size_h3"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_today_subtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/card_today_subtitle"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_size_body_small"
+                    app:layout_constraintEnd_toStartOf="@+id/iv_arrow_today"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_today_title" />
+
+                <ImageView
+                    android:id="@+id/iv_arrow_today"
+                    android:layout_width="@dimen/touch_target_min"
+                    android:layout_height="@dimen/touch_target_min"
+                    android:contentDescription="开始今日训练"
+                    android:padding="@dimen/spacing_sm"
+                    android:src="@drawable/ic_arrow_right_green"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/tv_today_subtitle"
+                    app:tint="@color/icon_accent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- 右卡片：推荐训练 / 锻炼安排 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/card_recommend_training"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:background="@drawable/shape_bg_white_card"
+                android:elevation="@dimen/card_elevation"
+                android:padding="@dimen/card_padding"
+                app:layout_constraintBottom_toBottomOf="@+id/card_today_training"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/card_today_training"
+                app:layout_constraintTop_toTopOf="@+id/card_today_training">
+
+                <TextView
+                    android:id="@+id/tv_recommend_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/card_schedule_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_size_h3"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/iv_schedule_icon"
+                    android:layout_width="@dimen/icon_size_2xl"
+                    android:layout_height="@dimen/icon_size_2xl"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:contentDescription="锻炼安排"
+                    android:src="@drawable/ic_calendar_check"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_recommend_title"
+                    app:tint="@color/icon_accent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <!-- ==================== 底部分割线 ==================== -->
+    <View
+        android:id="@+id/divider_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider"
+        app:layout_constraintBottom_toTopOf="@+id/layout_bottom_nav" />
+
+    <!-- ==================== 底部导航栏 ==================== -->
+    <!-- 优化: 使用 include 复用共享布局，减少代码重复 -->
+    <include
+        android:id="@+id/layout_bottom_nav"
+        layout="@layout/layout_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bottom_nav_height"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

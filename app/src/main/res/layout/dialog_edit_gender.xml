@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 选择性别底部弹出面板 -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/shape_bg_bottom_sheet"
+    android:paddingBottom="@dimen/spacing_3xl">
+
+    <!-- 拖拽指示器 -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:layout_marginBottom="@dimen/spacing_sm"
+        android:background="@drawable/shape_bg_drag_handle" />
+
+    <!-- 标题 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_2xl"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:layout_marginBottom="@dimen/spacing_lg"
+        android:text="@string/settings_edit_gender_title"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_size_h3"
+        android:textStyle="bold" />
+
+    <!-- 男 -->
+    <LinearLayout
+        android:id="@+id/option_male"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target_comfortable"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:background="@drawable/selector_bg_sort_option"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_lg">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/settings_gender_male"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body_large" />
+
+        <ImageView
+            android:id="@+id/check_male"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="已选中"
+            android:src="@drawable/ic_check"
+            android:visibility="gone"
+            app:tint="@color/icon_accent" />
+    </LinearLayout>
+
+    <!-- 女 -->
+    <LinearLayout
+        android:id="@+id/option_female"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target_comfortable"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:background="@drawable/selector_bg_sort_option"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_lg">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/settings_gender_female"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body_large" />
+
+        <ImageView
+            android:id="@+id/check_female"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="已选中"
+            android:src="@drawable/ic_check"
+            android:visibility="gone"
+            app:tint="@color/icon_accent" />
+    </LinearLayout>
+
+    <!-- 保持神秘 -->
+    <LinearLayout
+        android:id="@+id/option_secret"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/touch_target_comfortable"
+        android:layout_marginHorizontal="@dimen/spacing_lg"
+        android:background="@drawable/selector_bg_sort_option"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/spacing_lg">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/settings_gender_secret"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_size_body_large" />
+
+        <ImageView
+            android:id="@+id/check_secret"
+            android:layout_width="@dimen/icon_size_lg"
+            android:layout_height="@dimen/icon_size_lg"
+            android:contentDescription="已选中"
+            android:src="@drawable/ic_check"
+            android:visibility="gone"
+            app:tint="@color/icon_accent" />
+    </LinearLayout>
+
+</LinearLayout>

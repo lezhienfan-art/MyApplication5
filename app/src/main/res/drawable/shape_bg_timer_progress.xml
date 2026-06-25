@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    计时器进度条
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 背景圈 -->
+    <item>
+        <shape android:shape="oval">
+            <stroke
+                android:width="4dp"
+                android:color="#E6EFE9" />
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+    <!-- 进度圈 -->
+    <item>
+        <rotate
+            android:fromDegrees="270"
+            android:toDegrees="270">
+            <shape android:shape="oval">
+                <stroke
+                    android:width="4dp"
+                    android:color="@color/brand_green_medium" />
+                <solid android:color="@android:color/transparent" />
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

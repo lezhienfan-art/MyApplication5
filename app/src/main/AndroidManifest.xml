@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 相机权限 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication">
+
+        <!-- 启动页 - 应用入口 -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 登录页 -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+
+        <!-- 主页 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <!-- 训练列表页 -->
+        <activity
+            android:name=".TrainingListActivity"
+            android:exported="false" />
+
+        <!-- 训练详情页 -->
+        <activity
+            android:name=".TrainingDetailActivity"
+            android:exported="false" />
+
+        <!-- 个人主页 -->
+        <activity
+            android:name=".PersonalActivity"
+            android:exported="false" />
+
+        <!-- 设置页 -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+        <!-- 训练历史页 -->
+        <activity
+            android:name=".TrainingHistoryActivity"
+            android:exported="false" />
+
+        <!-- 我的收藏页 -->
+        <activity
+            android:name=".FavoritesActivity"
+            android:exported="false" />
+
+        <!-- 通知页 -->
+        <activity
+            android:name=".NotificationsActivity"
+            android:exported="false" />
+
+        <!-- FileProvider: 拍照时共享文件 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

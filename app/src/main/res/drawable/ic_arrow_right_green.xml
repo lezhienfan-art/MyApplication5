@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <!-- 向右箭头图标 -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M792.1,542.812l-500.382,443.358c-16.42,15.889 -43.045,15.889 -59.468,0 -16.42,-15.885 -16.42,-41.639 0,-57.531l470.22,-416.634 -470.22,-416.645c-16.42,-15.885 -16.42,-41.635 0,-57.524 16.425,-15.889 43.05,-15.889 59.468,0l500.382,443.363c8.756,8.481 12.49,19.712 11.903,30.806 0.587,11.094 -3.146,22.336 -11.903,30.806z" />
+</vector>

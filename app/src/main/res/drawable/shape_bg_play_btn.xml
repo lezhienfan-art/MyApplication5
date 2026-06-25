@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 播放按钮圆形背景 - 来自 list.svg: circle r=26 fill="#CCFF00" -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <solid android:color="@color/play_btn_green" />
+
+    <size
+        android:width="@dimen/play_btn_size"
+        android:height="@dimen/play_btn_size" />
+</shape>
