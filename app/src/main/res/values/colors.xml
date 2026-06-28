@@ -4,7 +4,6 @@
     <color name="black">#000000</color>
     <color name="transparent">#00000000</color>
 
-    <!-- ==================== 品牌主色系统 ==================== -->
     <!-- 主绿色 - 用于主要按钮、强调元素 -->
     <color name="brand_green_primary">#8DC335</color>
     <color name="brand_green_dark">#014F0A</color>

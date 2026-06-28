@@ -1,34 +1,94 @@
 package com.example.myapplication
 
 /**
- * 训练动作数据模型
+ * 训练动作数据模型。
+ *
+ * 该数据类描述一个具体的训练动作，包含动作名称、组数、
+ * 每组时长（或次数）以及动作要领提示列表。
+ *
+ * 典型用途：
+ *   1. 作为 [ExerciseManager] 的数据载体，在训练详情页面展示
+ *      当前课程包含的每个动作及其要领。
+ *   2. `tips` 列表支持逐条渲染，方便用户在训练过程中
+ *      查看动作要点。
  */
 data class Exercise(
-    /** 动作名称 */
+    /** 动作名称，例如 "标准俯卧撑"、"平板支撑"、"深蹲跳" 等 */
     val name: String,
-    /** 组数 */
+
+    /** 组数，表示该动作需要完成的组（sets）数量 */
     val sets: Int,
-    /** 每组时长(秒) 或次数 */
+
+    /**
+     * 每组时长（秒）或次数。
+     * 混合字段，值为纯数字 + 单位的字符串形式，
+     * 例如 "12次"（次数模式）、"30秒"（计时模式）。
+     * UI 层根据后缀区分展示类型。
+     */
     val repsOrDuration: String,
-    /** 动作要领列表 */
+
+    /**
+     * 动作要领列表。
+     * 每个字符串为一条简短的动作提示，
+     * 用于指导用户正确完成该动作。
+     */
     val tips: List<String>
 )
 
 /**
- * 课程动作数据管理器
- * 每个课程包含 3-5 个具体训练动作
+ * 课程动作数据管理器。
+ *
+ * 单例对象 (object)，作为训练动作数据的中央存储和查询入口。
+ * 每个训练课程包含 3-5 个具体训练动作，按课程标题进行索引。
+ *
+ * 数据按身体部位分区组织：
+ *   - 胸部 (3 门课程)
+ *   - 背部 (3 门课程)
+ *   - 肩部 (3 门课程)
+ *   - 手臂 (3 门课程)
+ *   - 核心 (3 门课程)
+ *   - 臀部 (3 门课程)
+ *   - 腿部 (3 门课程)
+ *   - 全身 (3 门课程)
+ *
+ * 典型用法：
+ * ```
+ *   val exercises = ExerciseManager.getExercises("胸肌塑形训练")
+ *   // exercises 包含 "标准俯卧撑"、"上斜俯卧撑"、"宽距俯卧撑"
+ * ```
  */
 object ExerciseManager {
 
     /**
-     * 获取课程的动作列表
-     * @param courseTitle 课程标题
-     * @return 动作列表，未匹配时返回默认动作
+     * 根据课程标题获取对应的动作列表。
+     *
+     * 从内部的 [exerciseData] 映射表中按 [courseTitle] 精确匹配查询。
+     * 若未找到匹配的课程，则返回默认动作列表（热身拉伸 + 基础训练 + 放松拉伸）。
+     *
+     * @param courseTitle 课程标题，必须与 [exerciseData] 中的 key 完全一致。
+     * @return 该课程对应的 [Exercise] 列表；
+     *         未匹配时返回 [getDefaultExercises] 的默认动作。
      */
     fun getExercises(courseTitle: String): List<Exercise> {
+        // 按课程标题精确查找，找不到则回退到默认动作
         return exerciseData[courseTitle] ?: getDefaultExercises()
     }
 
+    /**
+     * 课程动作数据映射表。
+     *
+     * 结构：`Map<String, List<Exercise>>`，key 为课程标题，value 为该课程的动作列表。
+     *
+     * 数据分区说明：
+     *   // ===== 胸部 =====   → categoryIndex = 0
+     *   // ===== 背部 =====   → categoryIndex = 1
+     *   // ===== 肩部 =====   → categoryIndex = 2
+     *   // ===== 手臂 =====   → categoryIndex = 3
+     *   // ===== 核心 =====   → categoryIndex = 4
+     *   // ===== 臀部 =====   → categoryIndex = 5
+     *   // ===== 腿部 =====   → categoryIndex = 6
+     *   // ===== 全身 =====   → categoryIndex = 7
+     */
     private val exerciseData = mapOf(
         // ===== 胸部 =====
         "胸肌塑形训练" to listOf(
@@ -552,7 +612,15 @@ object ExerciseManager {
     )
 
     /**
-     * 默认动作（未匹配课程时使用）
+     * 获取默认动作列表。
+     *
+     * 当通过 [getExercises] 查询课程标题未能在 [exerciseData] 中
+     * 找到匹配项时，返回此默认动作集合作为兜底方案。
+     * 包含热身拉伸、基础训练和放松拉伸三个通用动作。
+     *
+     * 访问修饰符为 private，仅供内部回退逻辑调用。
+     *
+     * @return 包含 3 个基础通用动作的 [Exercise] 列表。
      */
     private fun getDefaultExercises(): List<Exercise> = listOf(
         Exercise("热身拉伸", 1, "3分钟", listOf(

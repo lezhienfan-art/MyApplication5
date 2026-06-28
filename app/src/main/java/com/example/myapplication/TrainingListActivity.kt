@@ -21,35 +21,66 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetDialog
 
 /**
- * 训练课程列表页 - 基于 aim/list.svg 设计稿
+ * 训练课程列表页 Activity。
+ *
+ * 本页面是训练模块的主入口，基于 aim/list.svg 设计稿实现。
+ * 提供按身体部位分类浏览训练课程、多维度筛选（难度/时长/排序）、以及模糊搜索功能。
  *
  * 页面结构:
  * - 顶部导航栏: 返回按钮 + 标题 + 搜索栏 + 筛选按钮
- * - 左侧分类栏: 8个身体部位分类
- * - 右侧内容区: 筛选芯片 + 课程卡片列表
+ * - 左侧分类栏: 8 个身体部位分类（胸部/背部/肩部/手臂/核心/臀部/腿部/全身）
+ * - 右侧内容区: 筛选芯片（默认排序/全部难度/课程时长）+ 课程卡片列表
+ *
+ * 交互流程:
+ * 1. 用户从主页选择分类进入 → 自动定位到对应分类
+ * 2. 点击左侧分类 → 切换右侧课程列表
+ * 3. 点击筛选芯片 → 弹出 BottomSheet 选择筛选条件
+ * 4. 输入搜索关键词 → 实时模糊匹配全部分类的课程，同时隐藏左侧分类栏
+ * 5. 点击课程卡片 → 跳转到 TrainingDetailActivity
+ *
+ * @author LiFan
  */
 class TrainingListActivity : BaseActivity() {
 
+    // ──────────────────────────────────────
+    // 视图组件
+    // ──────────────────────────────────────
+
+    /** 课程列表 RecyclerView，显示当前筛选条件下的课程卡片 */
     private lateinit var rvCourseList: RecyclerView
+
+    /** 左侧分类栏容器 LinearLayout，动态填充分类 Item 视图 */
     private lateinit var layoutCategories: android.widget.LinearLayout
+
+    /** 左侧分类栏滚动容器 View，搜索时会被隐藏 */
     private lateinit var scrollCategories: View
+
+    /** 课程列表适配器，负责渲染课程卡片 */
     private lateinit var courseAdapter: CourseListAdapter
+
+    /** 搜索输入框，支持实时输入过滤 */
     private lateinit var etSearch: EditText
+
+    /** 搜索清除按钮 ImageView，搜索框有内容时显示 */
     private lateinit var ivClearSearch: ImageView
 
-    /** 搜索关键词 */
+    // ──────────────────────────────────────
+    // 状态属性
+    // ──────────────────────────────────────
+
+    /** 用户当前输入的搜索关键词，用于模糊匹配课程标题和描述 */
     private var searchQuery = ""
 
-    /** 所有课程数据 */
+    /** 所有课程数据的完整列表（包含所有分类的全部课程），不做删减，仅作为数据源 */
     private val allCourses = mutableListOf<TrainingCourse>()
 
-    /** 分类列表数据 */
+    /** 分类列表数据，包含名称、副标题、选中状态等信息 */
     private val categories = mutableListOf<CategoryItem>()
 
-    /** 当前选中的分类索引 */
+    /** 当前被选中的分类索引（0-7），默认 0 = 胸部 */
     private var selectedCategoryIndex = 0
 
-    /** 分类图标映射 */
+    /** 分类索引到 drawable 图标资源的映射表，用于在左侧侧边栏中显示对应图标 */
     private val categoryIcons = mapOf(
         0 to R.drawable.ic_category_chest,      // 胸部
         1 to R.drawable.ic_category_back,       // 背部
@@ -61,14 +92,31 @@ class TrainingListActivity : BaseActivity() {
         7 to R.drawable.ic_category_full_body   // 全身
     )
 
-    /** 排序方式 */
+    // ──────────────────────────────────────
+    // 枚举类型
+    // ──────────────────────────────────────
+
+    /**
+     * 课程列表排序方式枚举。
+     *
+     * @property DEFAULT 保持默认顺序（即数据源原始顺序）
+     * @property BY_LEVEL 按难度等级升序排列（1→2→3）
+     * @property BY_DURATION 按课程时长升序排列（短→长）
+     */
     enum class SortType {
         DEFAULT,    // 默认排序
         BY_LEVEL,   // 按难度排序
         BY_DURATION // 按时长排序
     }
 
-    /** 难度筛选 */
+    /**
+     * 课程难度筛选枚举。
+     *
+     * @property ALL 显示所有难度等级的课程
+     * @property L1 只显示入门难度（level == 1）
+     * @property L2 只显示基础难度（level == 2）
+     * @property L3 只显示进阶难度（level == 3）
+     */
     enum class DifficultyFilter {
         ALL,    // 全部难度
         L1,     // 入门
@@ -76,18 +124,52 @@ class TrainingListActivity : BaseActivity() {
         L3      // 进阶
     }
 
-    /** 当前排序方式 */
+    /**
+     * 课程时长筛选枚举。
+     *
+     * @property ALL 显示所有时长的课程
+     * @property SHORT 短时课程（<= 15 分钟）
+     * @property MEDIUM 中等时长课程（15-25 分钟）
+     * @property LONG 长时课程（> 25 分钟）
+     */
+    enum class DurationFilter { ALL, SHORT, MEDIUM, LONG }
+
+    // ──────────────────────────────────────
+    // 筛选 & 排序状态
+    // ──────────────────────────────────────
+
+    /** 当前选中的排序方式，默认按原始顺序排列 */
     private var currentSortType = SortType.DEFAULT
 
-    /** 当前难度筛选 */
+    /** 当前选中的难度筛选条件，默认显示全部难度 */
     private var currentDifficultyFilter = DifficultyFilter.ALL
 
+    /** 当前选中的时长筛选条件，默认显示全部时长 */
+    private var currentDurationFilter = DurationFilter.ALL
+
+    // ──────────────────────────────────────
+    // 生命周期方法
+    // ──────────────────────────────────────
+
+    /**
+     * Activity 创建回调。
+     *
+     * 执行流程:
+     * 1. 启用 Edge-to-Edge 沉浸式显示
+     * 2. 设置布局文件 activity_training_list
+     * 3. 调整顶部栏内边距，适配系统状态栏高度
+     * 4. 解析从主页传递过来的分类信息（category_name / category_index）
+     * 5. 初始化数据和视图
+     * 6. 若指定了分类，自动定位到对应分类
+     *
+     * @param savedInstanceState 上次销毁时保存的状态数据（若有）
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_training_list)
 
-        // 处理顶部栏边距
+        // 处理顶部栏边距 — 为系统状态栏预留空间
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.layout_top_bar)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
@@ -112,8 +194,18 @@ class TrainingListActivity : BaseActivity() {
         }
     }
 
+    // ──────────────────────────────────────
+    // 数据初始化
+    // ──────────────────────────────────────
+
     /**
-     * 初始化示例数据 - 基于 list.svg 中的课程内容
+     * 初始化示例数据 — 基于 list.svg 中的课程内容。
+     *
+     * 该方法执行两个初始化操作:
+     * 1. 构建 8 个身体部位分类（CategoryItem），默认选中第一个（胸部）
+     * 2. 构建 24 门课程（TrainingCourse），每个分类 3 门课程，包含标题、难度、时长、卡路里、描述、参与人数等信息
+     *
+     * 注意: 此处为硬编码示例数据，后续版本可替换为网络请求或本地数据库加载。
      */
     private fun initData() {
         // 分类列表
@@ -129,7 +221,7 @@ class TrainingListActivity : BaseActivity() {
             CategoryItem(getString(R.string.category_full_body), getString(R.string.category_full_body_sub), false, 7)
         ))
 
-        // 课程列表 - 每个分类3个课程
+        // 课程列表 - 每个分类 3 个课程
         allCourses.clear()
         allCourses.addAll(listOf(
             // ===== 胸部 (categoryIndex = 0) =====
@@ -390,11 +482,22 @@ class TrainingListActivity : BaseActivity() {
         ))
     }
 
+    // ──────────────────────────────────────
+    // 视图初始化
+    // ──────────────────────────────────────
+
     /**
-     * 初始化视图组件
+     * 初始化视图组件。
+     *
+     * 依次执行以下初始化:
+     * 1. 设置返回按钮点击事件（finish）
+     * 2. 初始化搜索栏（实时过滤 + 键盘监听）
+     * 3. 初始化筛选按钮（排序 / 难度 / 时长）
+     * 4. 构建左侧分类栏
+     * 5. 设置课程列表 RecyclerView（LinearLayoutManager + CourseListAdapter）
      */
     private fun initViews() {
-        // 返回按钮
+        // 返回按钮 — 点击后关闭当前页面
         findViewById<View>(R.id.btn_back).setOnClickListener {
             finish()
         }
@@ -410,7 +513,7 @@ class TrainingListActivity : BaseActivity() {
         layoutCategories = findViewById(R.id.layout_categories)
         buildCategoryViews()
 
-        // 初始化右侧课程列表
+        // 初始化右侧课程列表 — 使用垂直 LinearLayoutManager
         rvCourseList = findViewById(R.id.rv_course_list)
         rvCourseList.layoutManager = LinearLayoutManager(this)
 
@@ -425,9 +528,19 @@ class TrainingListActivity : BaseActivity() {
         rvCourseList.adapter = courseAdapter
     }
 
+    // ──────────────────────────────────────
+    // 搜索功能
+    // ──────────────────────────────────────
+
     /**
-     * 初始化搜索栏 - 支持实时模糊搜索
-     * 搜索时隐藏左侧分类栏，结果占满全宽
+     * 初始化搜索栏 — 支持实时模糊搜索。
+     *
+     * 行为规则:
+     * - 输入时实时过滤课程列表（匹配标题和描述，不区分大小写）
+     * - 有搜索词时隐藏左侧分类栏，结果占满全宽
+     * - 清空搜索词时恢复左侧分类栏
+     * - 按键盘搜索键时自动收起键盘
+     * - 点击清除按钮清空搜索内容并恢复全貌
      */
     private fun initSearch() {
         etSearch = findViewById(R.id.et_search)
@@ -439,6 +552,7 @@ class TrainingListActivity : BaseActivity() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             override fun afterTextChanged(s: Editable?) {
                 searchQuery = s?.toString()?.trim() ?: ""
+                // 有内容时显示清除按钮，否则隐藏
                 ivClearSearch.visibility = if (searchQuery.isNotEmpty()) View.VISIBLE else View.GONE
 
                 // 搜索时隐藏左侧分类栏，清空时恢复
@@ -448,7 +562,7 @@ class TrainingListActivity : BaseActivity() {
             }
         })
 
-        // 键盘搜索按钮 → 收起键盘
+        // 键盘搜索按钮 → 收起键盘，不触发额外逻辑
         etSearch.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 hideKeyboard()
@@ -456,7 +570,7 @@ class TrainingListActivity : BaseActivity() {
             } else false
         }
 
-        // 清除按钮 → 清空搜索并恢复分类栏
+        // 清除按钮 → 清空搜索内容、恢复分类栏、收起键盘
         ivClearSearch.setOnClickListener {
             etSearch.text.clear()
             scrollCategories.visibility = View.VISIBLE
@@ -464,14 +578,24 @@ class TrainingListActivity : BaseActivity() {
         }
     }
 
-    /** 收起软键盘 */
+    /**
+     * 收起软键盘。
+     *
+     * 通过 InputMethodManager 隐藏当前获得焦点的 EditText 的输入法窗口。
+     */
     private fun hideKeyboard() {
         val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
         imm.hideSoftInputFromWindow(etSearch.windowToken, 0)
     }
 
+    // ──────────────────────────────────────
+    // 筛选芯片 & 底部弹出面板
+    // ──────────────────────────────────────
+
     /**
-     * 初始化筛选按钮
+     * 初始化三个筛选按钮的点击事件: 排序、难度、时长。
+     *
+     * 每个按钮点击后弹出对应的 BottomSheetDialog 供用户选择。
      */
     private fun initFilterChips() {
         // 默认排序按钮
@@ -491,8 +615,15 @@ class TrainingListActivity : BaseActivity() {
     }
 
     /**
-     * 显示排序方式底部弹出面板 - 现代化设计
-     * 使用 BottomSheetDialog 替代 AlertDialog，提供更流畅的交互体验
+     * 显示排序方式选择底部弹出面板 — 现代化设计。
+     *
+     * 使用 BottomSheetDialog 替代 AlertDialog，提供更流畅的交互体验。
+     * 提供三个选项:
+     * - 默认排序: 保持数据源原始顺序
+     * - 按难度排序: 按课程难度等级升序
+     * - 按时长排序: 按课程时长升序
+     *
+     * 选中选项后自动更新课程列表和排序芯片文字，并关闭面板。
      */
     private fun showSortDialog() {
         val dialog = BottomSheetDialog(this, R.style.Theme_FitLife_BottomSheet)
@@ -516,14 +647,14 @@ class TrainingListActivity : BaseActivity() {
         val textLevel = dialogView.findViewById<TextView>(R.id.text_level)
         val textDuration = dialogView.findViewById<TextView>(R.id.text_duration)
 
-        // 更新选中状态的辅助函数
+        // 更新选中状态的辅助函数 — 高亮选中项，重置其余项
         fun updateSelection(selectedType: SortType) {
             val accentColor = ContextCompat.getColor(this, R.color.icon_accent)
             val secondaryColor = ContextCompat.getColor(this, R.color.icon_secondary)
             val textPrimaryColor = ContextCompat.getColor(this, R.color.text_primary)
             val textSecondaryColor = ContextCompat.getColor(this, R.color.text_secondary)
 
-            // 重置所有
+            // 重置所有选项为未选中样式
             checkDefault.visibility = View.GONE
             checkLevel.visibility = View.GONE
             checkDuration.visibility = View.GONE
@@ -534,7 +665,7 @@ class TrainingListActivity : BaseActivity() {
             textLevel.setTextColor(textPrimaryColor)
             textDuration.setTextColor(textPrimaryColor)
 
-            // 设置选中项
+            // 设置选中项的高亮样式（勾选图标 + 强调色）
             when (selectedType) {
                 SortType.DEFAULT -> {
                     checkDefault.visibility = View.VISIBLE
@@ -557,7 +688,7 @@ class TrainingListActivity : BaseActivity() {
         // 初始化选中状态
         updateSelection(currentSortType)
 
-        // 设置点击事件
+        // 设置点击事件 — 选中 → 更新状态 → 刷新列表 → 更新芯片文字 → 关闭面板
         optionDefault.setOnClickListener {
             currentSortType = SortType.DEFAULT
             updateSelection(currentSortType)
@@ -586,7 +717,10 @@ class TrainingListActivity : BaseActivity() {
     }
 
     /**
-     * 显示难度筛选底部弹出面板 - 现代化设计
+     * 显示难度筛选底部弹出面板 — 现代化设计。
+     *
+     * 提供四个选项: 全部难度 / 入门 / 基础 / 进阶。
+     * 选中后自动更新课程列表和难度芯片文字，并关闭面板。
      */
     private fun showDifficultyDialog() {
         val dialog = BottomSheetDialog(this, R.style.Theme_FitLife_BottomSheet)
@@ -613,6 +747,7 @@ class TrainingListActivity : BaseActivity() {
         val textL2 = dialogView.findViewById<TextView>(R.id.text_l2)
         val textL3 = dialogView.findViewById<TextView>(R.id.text_l3)
 
+        // 更新选中状态的辅助函数 — 先全部重置，再高亮选中项
         fun updateSelection(selected: DifficultyFilter) {
             val accentColor = ContextCompat.getColor(this, R.color.icon_accent)
             val secondaryColor = ContextCompat.getColor(this, R.color.icon_secondary)
@@ -643,14 +778,11 @@ class TrainingListActivity : BaseActivity() {
         dialog.show()
     }
 
-    /** 时长筛选方式 */
-    enum class DurationFilter { ALL, SHORT, MEDIUM, LONG }
-
-    /** 当前时长筛选 */
-    private var currentDurationFilter = DurationFilter.ALL
-
     /**
-     * 显示时长筛选底部弹出面板 - 现代化设计
+     * 显示时长筛选底部弹出面板 — 现代化设计。
+     *
+     * 提供四个选项: 全部时长 / 短时（<= 15 分钟）/ 中等（15-25 分钟）/ 长时（> 25 分钟）。
+     * 选中后自动更新课程列表和时长芯片文字，并关闭面板。
      */
     private fun showDurationDialog() {
         val dialog = BottomSheetDialog(this, R.style.Theme_FitLife_BottomSheet)
@@ -677,6 +809,7 @@ class TrainingListActivity : BaseActivity() {
         val textMedium = dialogView.findViewById<TextView>(R.id.text_duration_medium)
         val textLong = dialogView.findViewById<TextView>(R.id.text_duration_long)
 
+        // 更新选中状态，先全部重置，再高亮选中项
         fun updateSelection(selected: DurationFilter) {
             val accentColor = ContextCompat.getColor(this, R.color.icon_accent)
             val secondaryColor = ContextCompat.getColor(this, R.color.icon_secondary)
@@ -699,6 +832,7 @@ class TrainingListActivity : BaseActivity() {
 
         updateSelection(currentDurationFilter)
 
+        // 辅助方法: 选中筛选项 → 更新状态 → 刷新列表 → 更新芯片文字 → 关闭面板
         fun selectAndDismiss(filter: DurationFilter, chipText: String) {
             currentDurationFilter = filter
             updateSelection(filter)
@@ -715,17 +849,26 @@ class TrainingListActivity : BaseActivity() {
         dialog.show()
     }
 
+    // ──────────────────────────────────────
+    // 芯片文字更新
+    // ──────────────────────────────────────
+
     /**
-     * 更新时长筛选按钮文字
+     * 更新时长筛选芯片的显示文字。
+     *
+     * 当用户选择不同时长筛选条件后调用，使芯片文字反映当前选中项。
+     *
+     * @param text 要显示在时长芯片上的文字（如 "全部"、"短时"、"中等"、"长时"）
      */
     private fun updateDurationChipText(text: String) {
         val chipDuration = findViewById<View>(R.id.chip_duration)
+        // 芯片内部结构: LinearLayout > TextView (第 0 个子 View)
         val textView = (chipDuration as android.widget.LinearLayout).getChildAt(0) as android.widget.TextView
         textView.text = text
     }
 
     /**
-     * 更新排序按钮文字
+     * 更新排序芯片的显示文字，使其反映当前选中的排序方式。
      */
     private fun updateSortChipText() {
         val chipSort = findViewById<View>(R.id.chip_sort)
@@ -738,7 +881,7 @@ class TrainingListActivity : BaseActivity() {
     }
 
     /**
-     * 更新难度按钮文字
+     * 更新难度筛选芯片的显示文字，使其反映当前选中的难度筛选条件。
      */
     private fun updateDifficultyChipText() {
         val chipDifficulty = findViewById<View>(R.id.chip_difficulty)
@@ -751,13 +894,20 @@ class TrainingListActivity : BaseActivity() {
         }
     }
 
+    // ──────────────────────────────────────
+    // 课程列表更新
+    // ──────────────────────────────────────
+
     /**
-     * 更新课程列表（应用筛选、搜索和排序）
+     * 刷新课程列表，应用所有当前生效的筛选、搜索和排序条件。
+     *
+     * 调用时机: 任何筛选条件、搜索关键词或分类切换发生变化时。
+     * 搜索无结果时会弹出 Toast 提示。
      */
     private fun updateCourseList() {
         val filteredCourses = getFilteredCourses()
 
-        // 搜索无结果时提示
+        // 搜索无结果时弹出提示
         if (filteredCourses.isEmpty() && searchQuery.isNotEmpty()) {
             Toast.makeText(this, getString(R.string.search_no_result), Toast.LENGTH_SHORT).show()
         }
@@ -772,8 +922,20 @@ class TrainingListActivity : BaseActivity() {
         rvCourseList.adapter = courseAdapter
     }
 
+    // ──────────────────────────────────────
+    // 分类侧边栏
+    // ──────────────────────────────────────
+
     /**
-     * 动态构建分类侧边栏视图
+     * 动态构建左侧分类侧边栏视图。
+     *
+     * 遍历分类列表，为每个分类 inflate item_category 布局，并设置:
+     * - 分类名称和副标题文本
+     * - 分类图标（通过 categoryIcons 映射表获取）
+     * - 选中/未选中状态的背景色和指示点样式
+     * - 分类点击事件（触发 selectCategory）
+     *
+     * 每次分类变化时调用此方法重建整个侧边栏。
      */
     private fun buildCategoryViews() {
         layoutCategories.removeAllViews()
@@ -782,7 +944,7 @@ class TrainingListActivity : BaseActivity() {
         for ((position, category) in categories.withIndex()) {
             val itemView = inflater.inflate(R.layout.item_category, layoutCategories, false)
 
-            // 选中状态背景
+            // 获取分类 Item 内的子视图
             val bgSelected = itemView.findViewById<View>(R.id.bg_selected)
             val bgIconArea = itemView.findViewById<View>(R.id.bg_icon_area)
             val ivCategoryIcon = itemView.findViewById<ImageView>(R.id.iv_category_icon)
@@ -799,7 +961,7 @@ class TrainingListActivity : BaseActivity() {
                 ivCategoryIcon.setImageResource(iconRes)
             }
 
-            // 设置选中/未选中状态
+            // 根据选中状态设置背景和指示点的可见性
             if (category.isSelected) {
                 bgSelected.visibility = View.VISIBLE
                 ViewCompat.setBackgroundTintList(
@@ -816,7 +978,7 @@ class TrainingListActivity : BaseActivity() {
                 dotIndicator.visibility = View.GONE
             }
 
-            // 分类点击事件
+            // 分类点击事件 — 切换到对应分类
             itemView.setOnClickListener {
                 selectCategory(position)
             }
@@ -826,12 +988,22 @@ class TrainingListActivity : BaseActivity() {
     }
 
     /**
-     * 选中分类，更新侧边栏和课程列表
+     * 选中指定位置的分类，更新侧边栏高亮并刷新右侧课程列表。
+     *
+     * 如果当前已经选中该分类，则不做任何操作（防止重复刷新）。
+     *
+     * 执行步骤:
+     * 1. 更新 categories 列表中每个分类的 isSelected 标记
+     * 2. 更新 selectedCategoryIndex
+     * 3. 重建侧边栏视图以反映选中状态变化
+     * 4. 重新创建 CourseListAdapter 以显示新分类的课程
+     *
+     * @param position 要选中的分类索引（0-based）
      */
     private fun selectCategory(position: Int) {
         if (selectedCategoryIndex == position) return
 
-        // 更新数据
+        // 更新数据 — 将目标分类标记为选中，其余取消选中
         categories.forEachIndexed { index, item ->
             categories[index] = item.copy(isSelected = index == position)
         }
@@ -851,10 +1023,21 @@ class TrainingListActivity : BaseActivity() {
         rvCourseList.adapter = courseAdapter
     }
 
+    // ──────────────────────────────────────
+    // 课程过滤逻辑
+    // ──────────────────────────────────────
+
     /**
-     * 根据选中的分类、难度筛选、时长筛选、搜索关键词和排序方式过滤课程列表
+     * 根据当前所有筛选条件获取过滤后的课程列表。
      *
-     * 搜索逻辑：有搜索关键词时，搜索全部分类下的课程；无搜索关键词时，仅显示当前选中分类
+     * 过滤管道按以下顺序依次处理:
+     * 1. **分类过滤**: 有搜索关键词时搜索全部课程；否则仅显示当前选中分类的课程
+     * 2. **搜索过滤**: 模糊匹配课程标题和描述（不区分大小写）
+     * 3. **难度过滤**: 按难度等级筛选（ALL / L1 / L2 / L3）
+     * 4. **时长过滤**: 按时长范围筛选（ALL / SHORT <=15 / MEDIUM 15-25 / LONG >25）
+     * 5. **排序**: 按选定的排序方式重新排列（DEFAULT 保持原序 / BY_LEVEL 按难度升序 / BY_DURATION 按时长升序）
+     *
+     * @return 经过所有过滤条件处理后的课程列表
      */
     private fun getFilteredCourses(): List<TrainingCourse> {
         // 1. 按分类过滤 — 搜索时跳过分类限制，搜索全部课程
@@ -889,7 +1072,7 @@ class TrainingListActivity : BaseActivity() {
             DurationFilter.LONG -> filteredCourses.filter { it.durationMinutes > 25 }
         }
 
-        // 5. 按排序方式排序
+        // 5. 按排序方式排序 — DEFAULT 保持原始顺序，其余按指定维度升序
         filteredCourses = when (currentSortType) {
             SortType.DEFAULT -> filteredCourses // 保持默认顺序
             SortType.BY_LEVEL -> filteredCourses.sortedBy { it.level } // 按难度升序
